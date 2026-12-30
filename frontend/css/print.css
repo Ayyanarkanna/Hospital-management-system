@@ -1,0 +1,62 @@
+/* ==========================================================================
+   MediCare HMS - Print Stylesheet
+   Clean printable prescriptions, lab reports, invoices & discharge summaries
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .sidebar,
+  .topbar,
+  .sidebar-overlay,
+  .toast-container,
+  .no-print,
+  .modal-header,
+  .modal-footer,
+  .content-area {
+    display: none !important;
+  }
+
+  .modal-backdrop.open {
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .modal {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    display: block !important;
+  }
+
+  .modal-body {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .doc-preview {
+    border: none !important;
+    padding: 10px 14px !important;
+  }
+
+  .doc-header {
+    border-bottom: 2px solid #0284c7 !important;
+  }
+
+  table.data-table {
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  table.data-table th,
+  table.data-table td {
+    border: 1px solid #e2e8f0 !important;
+    padding: 7px 10px !important;
+  }
+}

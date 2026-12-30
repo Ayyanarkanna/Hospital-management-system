@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms &amp; Beds | MediCare HMS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <div class="summary-strip" id="bed-summary"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="toolbar" style="width:100%;">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="search-input" placeholder="Search room number, floor..." />
+                </div>
+                <select id="filter-type" class="filter-select">
+                  <option value="">All Room Types</option>
+                  <option value="General Ward">General Ward</option>
+                  <option value="ICU">ICU</option>
+                  <option value="Private Room">Private Room</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-add-room">+ Add Room</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="room-card-grid" id="rooms-grid"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Room Modal -->
+  <div class="modal-backdrop" id="room-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="room-modal-title">Add Hospital Room</h3>
+        <button type="button" class="modal-close" onclick="UI.closeModal('room-modal')">&times;</button>
+      </div>
+      <form id="room-form">
+        <input type="hidden" id="room-id" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Room Number <span class="req">*</span></label>
+              <input type="text" class="form-control" name="roomNumber" required placeholder="e.g. GW-103" />
+            </div>
+            <div class="form-group">
+              <label>Room Type <span class="req">*</span></label>
+              <select class="form-control" name="roomType" required>
+                <option value="General Ward">General Ward</option>
+                <option value="ICU">ICU</option>
+                <option value="Private Room">Private Room</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Floor / Wing</label>
+              <input type="text" class="form-control" name="floor" placeholder="e.g. 2nd Floor" />
+            </div>
+            <div class="form-group" id="bed-count-group">
+              <label>Number of Beds <span class="req">*</span></label>
+              <input type="number" min="1" max="50" class="form-control" name="bedCount" value="2" required />
+            </div>
+            <div class="form-group">
+              <label>Charge Per Day (₹) <span class="req">*</span></label>
+              <input type="number" step="0.01" min="0" class="form-control" name="chargePerDay" required />
+            </div>
+            <div class="form-group">
+              <label>Room Status</label>
+              <select class="form-control" name="status">
+                <option value="Active">Active</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Description</label>
+              <input type="text" class="form-control" name="description" placeholder="Facilities / equipment notes" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('room-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-room">Save Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/rooms.js"></script>
+</body>
+</html>

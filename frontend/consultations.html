@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultations | MediCare HMS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <div class="card">
+          <div class="card-header">
+            <div class="toolbar" style="width:100%;">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="search-input" placeholder="Search patient, doctor, diagnosis..." />
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-add-cons">+ New Consultation</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Appt Code</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Symptoms</th>
+                  <th>Diagnosis</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cons-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="cons-pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Consultation Modal -->
+  <div class="modal-backdrop" id="cons-modal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="cons-modal-title">Record Doctor Consultation</h3>
+        <button type="button" class="modal-close" onclick="UI.closeModal('cons-modal')">&times;</button>
+      </div>
+      <form id="cons-form">
+        <input type="hidden" id="cons-id" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full" id="cons-appt-group">
+              <label>Appointment <span class="req">*</span></label>
+              <select class="form-control" name="appointmentId" id="cons-appt" required></select>
+              <div id="cons-patient-preview" class="alert alert-info" style="display:none;margin-top:8px;margin-bottom:0;"></div>
+            </div>
+            <div class="form-group full">
+              <label>Symptoms <span class="req">*</span></label>
+              <textarea class="form-control" name="symptoms" required rows="2" placeholder="Observed symptoms and complaints"></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Diagnosis <span class="req">*</span></label>
+              <textarea class="form-control" name="diagnosis" required rows="2" placeholder="Primary & differential diagnosis"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Vital Signs</label>
+              <input type="text" class="form-control" name="vitalSigns" placeholder="e.g. BP 120/80, Pulse 76, Temp 98.6°F" />
+            </div>
+            <div class="form-group">
+              <label>Follow-up Date</label>
+              <input type="date" class="form-control" name="followUpDate" />
+            </div>
+            <div class="form-group full">
+              <label>Consultation Notes</label>
+              <textarea class="form-control" name="consultationNotes" rows="3" placeholder="Treatment plan, lifestyle advice, notes"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Consultation Status</label>
+              <select class="form-control" name="status">
+                <option value="Completed">Completed</option>
+                <option value="In Progress">In Progress</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('cons-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-cons">Save Consultation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/consultations.js"></script>
+</body>
+</html>

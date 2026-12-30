@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare HMS - Hospital Management System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <script>
+    const token = localStorage.getItem('medicare_token');
+    window.location.replace(token ? '/dashboard.html' : '/login.html');
+  </script>
+</head>
+<body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#475569;">
+  <p>Redirecting to MediCare HMS... <a href="/login.html">Click here if not redirected.</a></p>
+</body>
+</html>

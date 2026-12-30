@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescriptions | MediCare HMS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/print.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <div class="card">
+          <div class="card-header">
+            <div class="toolbar" style="width:100%;">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="search-input" placeholder="Search Rx code, patient, doctor..." />
+                </div>
+                <select id="filter-status" class="filter-select">
+                  <option value="">All Status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Dispensed">Dispensed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-new-rx">+ Create Prescription</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rx Code</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Diagnosis</th>
+                  <th>Items / Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rx-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="rx-pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Prescription Modal -->
+  <div class="modal-backdrop" id="rx-modal">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h3>Create Prescription</h3>
+        <button type="button" class="modal-close" onclick="UI.closeModal('rx-modal')">&times;</button>
+      </div>
+      <form id="rx-form">
+        <div class="modal-body">
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="form-group full">
+              <label>Select Consultation <span class="req">*</span></label>
+              <select class="form-control" name="consultationId" id="rx-consultation" required></select>
+            </div>
+            <div class="form-group full">
+              <label>General Instructions</label>
+              <input type="text" class="form-control" name="generalInstructions" placeholder="e.g. Take after meals, drink plenty of fluids" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h4 style="color:var(--primary-dark);">Prescribed Medicines</h4>
+            <button type="button" class="btn btn-teal btn-sm" id="btn-add-med-row">+ Add Medicine Row</button>
+          </div>
+          <div id="rx-items-container"></div>
+
+          <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:var(--text-secondary);cursor:pointer;">
+            <input type="checkbox" id="rx-dispense-now" />
+            Dispense immediately (automatically deduct medicine stock from pharmacy)
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('rx-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-rx">Save Prescription</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Print Prescription Modal -->
+  <div class="modal-backdrop" id="rx-view-modal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Prescription Preview</h3>
+        <button type="button" class="modal-close" onclick="UI.closeModal('rx-view-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="rx-view-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="UI.closeModal('rx-view-modal')">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print Prescription</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/prescriptions.js"></script>
+</body>
+</html>
